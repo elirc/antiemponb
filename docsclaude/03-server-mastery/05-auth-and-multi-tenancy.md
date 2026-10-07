@@ -47,7 +47,7 @@ The direction of the lookup is worth pausing on: the matrix maps **permission �
 An **IDOR** exploit occurs when an authenticated user modifies a database key (like a case ID UUID) inside a request URL to read or modify a resource belonging to another tenant or department:
 
 ```ts
-// Illustrative â€” not from the repo (Vulnerable to IDOR!)
+// Illustrative — not from the repo (Vulnerable to IDOR!)
 router.get("/cases/:id", async (req, res) => {
   // FATAL: The user belongs to Finance, but they can view an IT case simply by changing the UUID!
   const onboardingCase = await db.case.findUnique({ where: { id: req.params.id } });
@@ -58,7 +58,7 @@ router.get("/cases/:id", async (req, res) => {
 To prevent IDOR attacks on our platform, we enforce **Department-Aware Scoping**. When non-admin users (such as department managers) read or update cases, we automatically append their `departmentId` constraint directly to the database query filters:
 
 ```typescript
-// Illustrative â€” not from the repo (Secure multi-tenant check)
+// Illustrative — not from the repo (Secure multi-tenant check)
 const onboardingCase = await prisma.onboardingCase.findUnique({
   where: { 
     id: caseId,

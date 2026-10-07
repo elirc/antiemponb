@@ -17,7 +17,7 @@ Analyze each drill, write down your prediction or code refactoring strategy, exe
 Inspect this transaction block written by a developer:
 
 ```ts
-// Illustrative â€” not from the repo
+// Illustrative — not from the repo
 await prisma.$transaction(async (tx) => {
   await tx.onboardingCase.create({
     data: { id: "case-01", status: "NOT_STARTED", ... }
